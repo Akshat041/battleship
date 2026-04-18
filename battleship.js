@@ -13,21 +13,52 @@ class Ship {
     if (this.length == this.hitCount) {
       return (this.sunk = true);
     } else {
-      return (this.sunk = false);
+      return (this.sunk = null);
     }
   }
 }
 
 class Gameboard {
-  carrier = new Ship(5);
-  battleship = new Ship(4);
-  destroyer = new Ship(3);
-  submarine = new Ship(3);
-  patrolBoat = new Ship(2);
+  constructor(board) {
+    this.board = [
+      [null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null],
+    ];
+  }
 
-  receiveAttack(coord) {
-    // coord -> [4, B]
+  placeShip(i, j, length, dir) {
+    x = i;
+    y = j;
+
+    if (dir == "h") {
+      while (y <= length) {
+        this.board[x][y] = true;
+        y++;
+      }
+      // return the ship's end coordinate value(that must be true if placed correctly)
+      return this.board[x][length];
+    } else if (dir == "v") {
+      while (x <= length) {
+        this.board[x][y] = true;
+        x++;
+      }
+      // return the ship's end coordinate value(that must be true if placed correctly)
+      return this.board[length][y];
+    }
   }
 }
 
 export { Ship, Gameboard };
+
+// carrier = (5);
+// battleship = (4);
+// destroyer = (3);
+// submarine = (3);
+// patrolBoat = (2);
