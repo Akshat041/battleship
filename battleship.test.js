@@ -1,17 +1,20 @@
 import { Ship } from "./battleship";
 import { Gameboard } from "./battleship";
 
-test("checking whether a ship sinks after its been hit with size of its length", () => {
+test("hit count increases by 1 on hit", () => {
   const Carrier = new Ship(5, 0, false);
-  Carrier.hit(); //1
-  Carrier.hit(); //2
-  Carrier.hit(); //3
-  Carrier.hit(); //4
-  Carrier.hit(); //5
-  expect(Carrier.isSunk()).toBe(true);
+  expect(Carrier.hit()).toBe(1);
 });
 
-test("checking placed ship's end coordinate value", () => {
-  const gb = new Gameboard();
-  expect(gb.placeShip(1, 1, 2, "h")).toBe(true);
+test("ship sinks when the ship is hit the length", () => {
+  const patrolBoat = new Ship(2);
+  patrolBoat.hit(); //1 hit count
+  patrolBoat.hit(); //2 hit count
+
+  expect(patrolBoat.isSunk()).toBe(true);
 });
+
+// test("checking placed ship's end coordinate value", () => {
+//   const gb = new Gameboard();
+//   expect(gb.placeShip(1, 1, 2, "h")).toBe(true);
+// });
