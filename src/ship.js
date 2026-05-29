@@ -19,3 +19,5 @@ class Ship {
     }
   }
 }
+
+export { Ship };
