@@ -1,5 +1,5 @@
 class Ship {
-  constructor(length, hitCount, sunk) {
+  constructor(length, hitCount = 0, sunk = false) {
     this.length = length;
     this.hitCount = hitCount;
     this.sunk = sunk;
@@ -11,9 +11,11 @@ class Ship {
 
   isSunk() {
     if (this.length == this.hitCount) {
-      return (this.sunk = true);
+      this.sunk = true;
+      return this.sunk;
     } else {
-      return (this.sunk = null);
+      this.sunk = false;
+      return this.sunk;
     }
   }
 }
@@ -53,6 +55,7 @@ class Gameboard {
       return this.board[length][y];
     }
   }
+  receiveAttack(x, y) {}
 }
 
 export { Ship, Gameboard };
