@@ -43,3 +43,15 @@ it("should not overlap other ships", () => {
 
   expect(gb.placeShip(ship2, coord2, "h")).toBe(false);
 });
+
+it("should hit the ship", () => {
+  const gb = new Gameboard();
+  const ship = new Ship(4);
+  const coord = new Coordinate(0, 0);
+
+  const attackCoord = new Coordinate(0, 1);
+
+  gb.placeShip(ship, coord, "h");
+
+  expect(gb.receiveAttack(attackCoord)).toBe(true);
+});
