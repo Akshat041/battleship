@@ -1,48 +1,76 @@
 import { Ship } from "./ship";
 
 export default class Gameboard {
-  constructor() {
-    this.board = [[], [], [], [], [], [], [], [], [], []];
+  constructor(board) {
+    this.board = Array.from({ length: 10 }, () => Array(10).fill(null));
   }
 
   getBoard() {
     return this.board;
   }
 
-  // dir = "h" or "v"
-  // coord = {x: 9, y: 9}
-  placeShip(ship, coord, dir) {
-    if (this.isValidCoord(coord)) {
-      // for horizontal placement
-      if (dir == "h") {
-        for (let j = coord.y; j < coord.y + ship.length; j++) {
-          if (this.isValidCoord(new Coordinate(coord.x, j))) {
-            // [9][9], [9][10] -> return false
-            this.board[coord.x][j] = ship;
-          } else {
-            return false;
-          }
-        }
-        return true;
+  canPlaceShip(ship, coord, dir) {
+    if (dir == "h") {
+      const i = coord.x;
+      for (let j = coord.y; j < coord.y + ship.length; j++) {
+        if (!this.isValidCoord(new Coordinate(i, j))) return false;
+        if (this.board[i][j]) return false;
       }
-
-      // for vertical placement
-      if (dir == "v") {
-        for (let i = coord.x; i < coord.x + ship.length; i++) {
-          if (this.isValidCoord(new Coordinate(i, coord.y))) {
-            this.board[i][coord.y] = ship;
-          } else {
-            return false;
-          }
-        }
-
-        return true;
+      return true;
+    } else if (dir == "v") {
+      const j = coord.y;
+      for (let i = coord.x; i < coord.x + ship.length; i++) {
+        if (!this.isValidCoord(new Coordinate(i, j))) return false;
+        if (this.board[i][j]) return false;
       }
-    } else {
-      return false;
+      return true;
     }
+    return false;
   }
 
+  placeShip(ship, coord, dir) {
+    if (!this.isValidCoord(coord)) return false;
+
+    if (dir == "h") {
+      if (!this.canPlaceShip(ship, coord, dir)) return false;
+      const i = coord.x;
+      for (let j = coord.y; j < coord.y + ship.length; j++) {
+        this.board[i][j] = ship;
+      }
+      return true;
+    } else if (dir == "v") {
+      if (!this.canPlaceShip(ship, coord, dir)) return false;
+      const j = coord.y;
+      for (let i = coord.x; i < coord.x + ship.length; i++) {
+        this.board[i][j] = ship;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  isOverlapping(ship, coord, dir) {
+    if (dir == "h") {
+      const i = coord.x;
+      for (let j = coord.y; j < coord.y + ship.length; j++) {
+        if (this.board[i][j]) {
+          return true;
+        }
+      }
+      return false;
+    } else if (dir == "v") {
+      const j = coord.y;
+      for (let i = coord.x; i < coord.x + ship.length; i++) {
+        if (this.board[i][j]) {
+          return true;
+        }
+      }
+      return false;
+    }
+    return false;
+  }
+
+  // checks only for bounds
   isValidCoord(coord) {
     if (coord.x < 0 || coord.x > 9 || coord.y < 0 || coord.y > 9) {
       return false;
