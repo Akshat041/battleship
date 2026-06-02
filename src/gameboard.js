@@ -49,27 +49,6 @@ export default class Gameboard {
     return false;
   }
 
-  isOverlapping(ship, coord, dir) {
-    if (dir == "h") {
-      const i = coord.x;
-      for (let j = coord.y; j < coord.y + ship.length; j++) {
-        if (this.board[i][j]) {
-          return true;
-        }
-      }
-      return false;
-    } else if (dir == "v") {
-      const j = coord.y;
-      for (let i = coord.x; i < coord.x + ship.length; i++) {
-        if (this.board[i][j]) {
-          return true;
-        }
-      }
-      return false;
-    }
-    return false;
-  }
-
   // checks only for bounds
   isValidCoord(coord) {
     if (coord.x < 0 || coord.x > 9 || coord.y < 0 || coord.y > 9) {
@@ -79,7 +58,7 @@ export default class Gameboard {
     }
   }
 
-  receiveAttack() {}
+  receiveAttack(coord) {}
 
   allShipsSunk() {}
 }
