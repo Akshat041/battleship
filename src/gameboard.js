@@ -58,7 +58,15 @@ export default class Gameboard {
     }
   }
 
-  receiveAttack(coord) {}
+  receiveAttack(coord) {
+    if (this.board[coord.x][coord.y]) {
+      const ship = this.board[coord.x][coord.y];
+      ship.hit();
+      return true;
+    } else {
+      return false;
+    }
+  }
 
   allShipsSunk() {}
 }
