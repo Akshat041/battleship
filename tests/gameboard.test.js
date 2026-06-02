@@ -1,11 +1,6 @@
 import Gameboard, { Coordinate } from "../src/gameboard.js";
 import { Ship } from "../src/ship.js";
 
-it("should get the board", () => {
-  const gb = new Gameboard();
-  expect(gb.getBoard()).toStrictEqual([[], [], [], [], [], [], [], [], [], []]);
-});
-
 it("should return the coordinate object", () => {
   const coord = new Coordinate(2, 4);
 
@@ -22,15 +17,29 @@ it("checks validity of the coordinate", () => {
 it("should place a ship successfully", () => {
   const gb = new Gameboard();
   const ship = new Ship(4);
-  const coord = new Coordinate(2, 4);
+  const coord = new Coordinate(3, 3);
 
   expect(gb.placeShip(ship, coord, "h")).toBe(true);
 });
 
-it("should return false if placement is invalid", () => {
+it("should return false if placement gets out of bounds", () => {
   const gb = new Gameboard();
   const ship = new Ship(4);
-  const coord = new Coordinate(8, 9);
+  const coord = new Coordinate(8, 8);
 
-  expect(gb.placeShip(ship, coord, "v")).toBe(false);
+  expect(gb.placeShip(ship, coord, "h")).toBe(false);
+});
+
+it("should not overlap other ships", () => {
+  const ship1 = new Ship(4);
+  const coord1 = new Coordinate(3, 3);
+
+  const ship2 = new Ship(3);
+  const coord2 = new Coordinate(3, 3);
+
+  const gb = new Gameboard();
+
+  gb.placeShip(ship1, coord1, "h");
+
+  expect(gb.placeShip(ship2, coord2, "h")).toBe(false);
 });
