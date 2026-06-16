@@ -1,5 +1,5 @@
 import Gameboard, { Coordinate } from "../src/gameboard.js";
-import { Ship } from "../src/ship.js";
+import Ship from "../src/ship.js";
 
 it("should return the coordinate object", () => {
   const coord = new Coordinate(2, 4);
@@ -54,4 +54,29 @@ it("should hit the ship", () => {
   gb.placeShip(ship, coord, "h");
 
   expect(gb.receiveAttack(attackCoord)).toBe(true);
+});
+
+it("should miss the attack", () => {
+  const gb = new Gameboard();
+  const ship = new Ship(4);
+  const coord = new Coordinate(0, 0);
+
+  const attackCoord = new Coordinate(5, 5);
+
+  gb.placeShip(ship, coord, "h");
+
+  expect(gb.receiveAttack(attackCoord)).toBe(false);
+});
+
+it("should record missed shots", () => {
+  const gb = new Gameboard();
+  const ship = new Ship(4);
+  const coord = new Coordinate(0, 0);
+
+  const attackCoord = new Coordinate(5, 5);
+
+  gb.placeShip(ship, coord, "h");
+  gb.receiveAttack(attackCoord);
+
+  expect(gb.missedShots).toStrictEqual([attackCoord]);
 });
