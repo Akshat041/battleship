@@ -80,3 +80,47 @@ it("should record missed shots", () => {
 
   expect(gb.missedShots).toStrictEqual([attackCoord]);
 });
+
+it("should check if all ships are sunk", () => {
+  const gb = new Gameboard();
+  const ship1 = new Ship(2);
+  const ship2 = new Ship(3);
+
+  const coord1 = new Coordinate(0, 0);
+  const coord2 = new Coordinate(1, 0);
+
+  gb.placeShip(ship1, coord1, "h");
+  gb.placeShip(ship2, coord2, "h");
+
+  // sink ship1
+  gb.receiveAttack(new Coordinate(0, 0));
+  gb.receiveAttack(new Coordinate(0, 1));
+
+  // sink ship2
+  gb.receiveAttack(new Coordinate(1, 0));
+  gb.receiveAttack(new Coordinate(1, 1));
+  gb.receiveAttack(new Coordinate(1, 2));
+
+  expect(gb.allShipsSunk()).toBe(true);
+});
+
+it("should check if not all ships are sunk", () => {
+  const gb = new Gameboard();
+  const ship1 = new Ship(2);
+  const ship2 = new Ship(3);
+
+  const coord1 = new Coordinate(0, 0);
+  const coord2 = new Coordinate(1, 0);
+
+  gb.placeShip(ship1, coord1, "h");
+  gb.placeShip(ship2, coord2, "h");
+
+  // sink ship1
+  gb.receiveAttack(new Coordinate(0, 0));
+  gb.receiveAttack(new Coordinate(0, 1));
+
+  // hit ship2 but not sink
+  gb.receiveAttack(new Coordinate(1, 0));
+
+  expect(gb.allShipsSunk()).toBe(false);
+});

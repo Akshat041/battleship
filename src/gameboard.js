@@ -70,7 +70,18 @@ export default class Gameboard {
     }
   }
 
-  allShipsSunk() {}
+  allShipsSunk() {
+    for (let i = 0; i < this.board.length; i++) {
+      for (let j = 0; j < this.board[i].length; j++) {
+        // check if there is a ship and if it is not sunk
+        const ship = this.board[i][j];
+        if (ship && !ship.isSunk()) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
 }
 
 class Coordinate {
