@@ -1,8 +1,9 @@
-import { Ship } from "./ship";
+import Ship from "./ship";
 
 export default class Gameboard {
   constructor(board) {
     this.board = Array.from({ length: 10 }, () => Array(10).fill(null));
+    this.missedShots = [];
   }
 
   getBoard() {
@@ -64,6 +65,7 @@ export default class Gameboard {
       ship.hit();
       return true;
     } else {
+      this.missedShots.push(coord);
       return false;
     }
   }
