@@ -1,4 +1,4 @@
-import Ship from "./ship";
+import Ship from "./ship.js";
 
 export default class Gameboard {
   constructor(board) {
@@ -30,7 +30,9 @@ export default class Gameboard {
   }
 
   placeShip(ship, coord, dir) {
-    if (!this.isValidCoord(coord)) return false;
+    if (!this.isValidCoord(coord)) {
+      return false;
+    }
 
     if (dir == "h") {
       if (!this.canPlaceShip(ship, coord, dir)) return false;
@@ -53,6 +55,7 @@ export default class Gameboard {
   // checks only for bounds
   isValidCoord(coord) {
     if (coord.x < 0 || coord.x > 9 || coord.y < 0 || coord.y > 9) {
+      throw new Error("couldn't place ship at the coordinate: ", coord);
       return false;
     } else {
       return true;
