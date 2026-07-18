@@ -8,7 +8,7 @@ export default class GameController {
     this.user = new Player(new Gameboard(), "user");
     this.system = new Player(new Gameboard(), "system");
 
-    this.activePlayer = "user";
+    this.activePlayer = this.user;
 
     // ships
     this.Carrier = new Ship(5);
@@ -53,8 +53,15 @@ export default class GameController {
     );
   }
 
+  attack(coord) {
+    const defender = this.activePlayer === this.user ? this.system : this.user;
+
+    return defender.playerBoard.receiveAttack(coord);
+  }
+
   toggleTurn() {
-    this.activePlayer = this.activePlayer === "user" ? "system" : "user";
+    this.activePlayer =
+      this.activePlayer === this.user ? this.system : this.user;
     return this.activePlayer;
   }
 }
