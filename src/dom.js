@@ -16,8 +16,30 @@ export default class DOMController {
       for (let col = 0; col < 10; col++) {
         const cell = document.createElement("div");
         cell.classList.add("cell");
+        cell.dataset.x = row;
+        cell.dataset.y = col;
+
+        cell.addEventListener("click", () => {
+          cell.style.background = "red";
+          console.log(cell.dataset.x, cell.dataset.y);
+        });
 
         boardElement.append(cell);
+      }
+    }
+  }
+
+  renderShips(board, container) {
+    for (let i = 0; i < board.length; i++) {
+      for (let j = 0; j < board.length; j++) {
+        if (board[i][j]) {
+          const cell = container.querySelector(
+            `.cell[data-x="${i}"][data-y="${j}"]`,
+          );
+          if (cell) {
+            cell.classList.add("ship");
+          }
+        }
       }
     }
   }
