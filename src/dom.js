@@ -1,14 +1,27 @@
+import GameController from "./gameController.js";
+
 export default class DOMController {
   constructor() {
     this.currentPlayerH1 = document.querySelector(".current_player");
     this.playerBoardDiv = document.getElementById("player_board");
     this.computerBoardDiv = document.getElementById("computer_board");
     this.winnerH1 = document.querySelector(".winner");
+
+    this.game = new GameController();
+    this.game.setUpGame();
   }
 
   init() {
     this.renderBoard(this.playerBoardDiv);
     this.renderBoard(this.computerBoardDiv);
+  }
+
+  render() {
+    const userBoard = this.game.user.playerBoard.getBoard();
+    const systemBoard = this.game.system.playerBoard.getBoard();
+
+    this.renderShips(userBoard, this.playerBoardDiv);
+    this.renderShips(systemBoard, this.computerBoardDiv);
   }
 
   renderBoard(boardElement) {
