@@ -1,0 +1,25 @@
+/* .gameboard-container {
+  display: flex;
+} */
+
+.gameboard {
+  display: grid;
+  gap: 2px;
+  grid-template-columns: repeat(10, 40px);
+  grid-template-rows: repeat(10, 40px);
+  background-color: #ffffff;
+  margin: 20px;
+  width: 418px;
+}
+
+.cell {
+  background-color: rgb(255, 255, 255);
+  border: 2px solid #b4b4ff;
+}
+
+.ship {
+  /* border: 2px solid #00f; */
+  background: rgba(0, 0, 255, 0.5);
+  margin: 0px;
+  border: 1px solid black;
+}
