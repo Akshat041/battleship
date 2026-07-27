@@ -2,10 +2,19 @@ export default class Gameboard {
   constructor(board) {
     this.board = Array.from({ length: 10 }, () => Array(10).fill(null));
     this.missedShots = [];
+    this.hitShots = [];
   }
 
   getBoard() {
     return this.board;
+  }
+
+  isLegalMove(coord) {
+    if (this.missedShots.includes(coord) || this.hitShots.includes(coord)) {
+      return false;
+    } else {
+      return true;
+    }
   }
 
   canPlaceShip(ship, coord, dir) {
@@ -61,6 +70,7 @@ export default class Gameboard {
 
   receiveAttack(coord) {
     if (this.board[coord.x][coord.y]) {
+      this.hitShots.push(coord);
       const ship = this.board[coord.x][coord.y];
       ship.hit();
       return true;
