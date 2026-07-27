@@ -124,3 +124,16 @@ it("should check if not all ships are sunk", () => {
 
   expect(gb.allShipsSunk()).toBe(false);
 });
+
+it("checks whether a move is legal or not", () => {
+  const game = new Gameboard();
+  const ship = new Ship(2);
+
+  const coord = new Coordinate(1, 1);
+
+  game.placeShip(ship, coord, "h");
+
+  game.receiveAttack(coord);
+
+  expect(game.isLegalMove(coord)).toBe(false);
+});
