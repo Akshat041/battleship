@@ -1,3 +1,4 @@
+import { Coordinate } from "./gameboard.js";
 import GameController from "./gameController.js";
 
 export default class DOMController {
@@ -9,6 +10,8 @@ export default class DOMController {
 
     this.game = new GameController();
     this.game.setUpGame();
+
+    // this.displayCurrentPlayer();
   }
 
   init() {
@@ -24,6 +27,18 @@ export default class DOMController {
     this.renderShips(systemBoard, this.computerBoardDiv);
   }
 
+  displayCurrentPlayer() {
+    console.log("changing turn");
+
+    this.currentPlayerH1.textContent = `Current Player: ${this.game.activePlayer.type}`;
+  }
+
+  displayWinner() {
+    if (this.game.checkWinner()) {
+      this.winnerH1.textContent = `${this.game.winner} Wins!`;
+    }
+  }
+
   renderBoard(boardElement) {
     for (let row = 0; row < 10; row++) {
       for (let col = 0; col < 10; col++) {
@@ -32,12 +47,13 @@ export default class DOMController {
         cell.dataset.x = row;
         cell.dataset.y = col;
 
-        cell.addEventListener("click", () => {
-          cell.style.background = "red";
-          console.log(cell.dataset.x, cell.dataset.y);
-        });
-
         boardElement.append(cell);
+
+        this.game.handleCellClick(
+          cell,
+          new Coordinate(Number(cell.dataset.x), Number(cell.dataset.y)),
+          boardElement,
+        );
       }
     }
   }
