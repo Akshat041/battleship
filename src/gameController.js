@@ -37,14 +37,19 @@ export default class GameController {
   attack(coord) {
     const defender = this.activePlayer === this.user ? this.system : this.user;
 
-    if (defender.playerBoard.receiveAttack(coord)) {
-      if (!this.checkWinner(defender)) {
-        this.toggleTurn();
-      } else {
-        this.gameOver = true;
-        return this.winner;
-      }
-    }
+    defender.playerBoard.receiveAttack(coord);
+
+    // if (defender.playerBoard.receiveAttack(coord)) {
+    //   if (!this.checkWinner(defender)) {
+    //     this.toggleTurn();
+    //     console.log("no winner, changing the player");
+    //   } else {
+    //     this.gameOver = true;
+    //     console.log("game over");
+
+    //     return this.winner;
+    //   }
+    // }
   }
 
   checkWinner(defender) {
@@ -60,5 +65,23 @@ export default class GameController {
     this.activePlayer =
       this.activePlayer === this.user ? this.system : this.user;
     return this.activePlayer;
+  }
+
+  // rough implementation idea
+  handleCellClick(cell, coord, boardElement) {
+    cell.addEventListener("click", () => {
+      if (this.activePlayer == this.user) {
+        if (this.system.playerBoard.isLegalMove(coord)) {
+          this.system.playerBoard.receiveAttack(coord);
+          return true;
+
+          if (this.checkWinner(this.activePlayer)) {
+            return (this.winner = this.activePlayer);
+          } else {
+            this.toggleTurn();
+          }
+        }
+      }
+    });
   }
 }
