@@ -99,10 +99,6 @@ class Coordinate {
     this.x = x;
     this.y = y;
   }
-
-  getCoord() {
-    return { x: this.x, y: this.y };
-  }
 }
 
 export { Coordinate };
