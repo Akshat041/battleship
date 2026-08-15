@@ -14,11 +14,12 @@ export default class GameController {
     this.gameOver = false;
   }
 
-  setUpGame() {
+  placeShipsOnBothBoards() {
     this.placeShips(this.user);
     this.placeShips(this.system);
   }
 
+  // initially at pre-determined coordinates
   placeShips(player) {
     const Carrier = new Ship(5);
     const Battleship = new Ship(4);
@@ -38,18 +39,6 @@ export default class GameController {
     const defender = this.activePlayer === this.user ? this.system : this.user;
 
     defender.playerBoard.receiveAttack(coord);
-
-    // if (defender.playerBoard.receiveAttack(coord)) {
-    //   if (!this.checkWinner(defender)) {
-    //     this.toggleTurn();
-    //     console.log("no winner, changing the player");
-    //   } else {
-    //     this.gameOver = true;
-    //     console.log("game over");
-
-    //     return this.winner;
-    //   }
-    // }
   }
 
   checkWinner(defender) {
@@ -67,21 +56,24 @@ export default class GameController {
     return this.activePlayer;
   }
 
-  // rough implementation idea
-  handleCellClick(cell, coord, boardElement) {
-    cell.addEventListener("click", () => {
-      if (this.activePlayer == this.user) {
-        if (this.system.playerBoard.isLegalMove(coord)) {
-          this.system.playerBoard.receiveAttack(coord);
-          return true;
+  handleCellClick(coord, boardID) {
+    const currentPlayer = this.activePlayer;
+    console.log("current player: ", currentPlayer.type);
 
-          if (this.checkWinner(this.activePlayer)) {
-            return (this.winner = this.activePlayer);
-          } else {
-            this.toggleTurn();
-          }
-        }
-      }
-    });
+    if (currentPlayer.type === "user" && boardID !== "computer_board") {
+      console.log("click on the computer board");
+      return false;
+    } else if (currentPlayer.type === "system" && boardID !== "player_board") {
+      console.log("click on the user board");
+      return false;
+    } else {
+      this.attack(coord);
+      console.log(`Clicked at ${coord.x} ${coord.y} on ${boardID}`);
+
+      this.toggleTurn();
+
+      // attack successful
+      return true;
+    }
   }
 }
