@@ -20,12 +20,11 @@ export default class Ship {
   }
 
   isSunk() {
-    if (this.length == this.hitCount || this.hitCount > this.length) {
+    if (this.hitCount >= this.length) {
       this.sunk = true;
-      return this.sunk;
     } else {
       this.sunk = false;
-      return this.sunk;
     }
+    return this.sunk;
   }
 }
