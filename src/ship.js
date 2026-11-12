@@ -6,25 +6,16 @@ export default class Ship {
   }
 
   hit() {
-    if (this.hitCount >= this.length) {
-      throw new Error("Exceeded length of the ship!");
-    }
-
     this.hitCount += 1;
-
-    if (this.hitCount === this.length) {
-      this.sunk = true;
-    }
-
-    return this.hitCount;
   }
 
   isSunk() {
     if (this.hitCount >= this.length) {
       this.sunk = true;
+      return true;
     } else {
       this.sunk = false;
+      return false;
     }
-    return this.sunk;
   }
 }
