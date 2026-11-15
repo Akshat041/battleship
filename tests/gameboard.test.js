@@ -1,10 +1,9 @@
-import Gameboard, { Coordinate } from "../src/gameboard.js";
+import Gameboard from "../src/gameboard.js";
 import Ship from "../src/ship.js";
 
 test("Ship receives attack when ship is under the board", () => {
   const gb = new Gameboard();
   const ship = new Ship(4);
-  // const coord = new Coordinate(0, 0);
 
   const attackCoord = { x: 0, y: 2 };
 
@@ -48,7 +47,7 @@ test("check if all ships are sunk", () => {
   expect(gb.allShipsSunk()).toBe(true);
 });
 
-it("should check if not all ships are sunk", () => {
+test("should check if not all ships are sunk", () => {
   const gb = new Gameboard();
   const ship1 = new Ship(2);
   const ship2 = new Ship(3);
@@ -67,4 +66,30 @@ it("should check if not all ships are sunk", () => {
   gb.receiveAttack({ x: 1, y: 0 });
 
   expect(gb.allShipsSunk()).toBe(false);
+});
+
+test("records a miss", () => {
+  const gb = new Gameboard();
+  const ship = new Ship(3);
+  gb.placeShip(ship, { x: 0, y: 0 }, "h");
+
+  gb.receiveAttack({ x: 0, y: 4 });
+
+  console.log(gb.missedShots[0]);
+
+  expect(gb.missedShots[0]).toEqual({ x: 0, y: 4 });
+});
+
+test("should not record a duplicate miss", () => {
+  const gb = new Gameboard();
+  const ship = new Ship(3);
+  gb.placeShip(ship, { x: 0, y: 0 }, "h");
+
+  gb.receiveAttack({ x: 0, y: 4 });
+  gb.receiveAttack({ x: 0, y: 4 });
+
+  console.log(gb.missedShots[0]);
+
+  // duplicated miss shouldn't get tracked
+  expect(gb.missedShots[1]).not.toEqual({ x: 0, y: 4 });
 });
