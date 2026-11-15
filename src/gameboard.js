@@ -1,6 +1,7 @@
 export default class Gameboard {
   constructor(board) {
     this.board = Array.from({ length: 10 }, () => Array(10).fill(null));
+    this.hitShots = [];
     this.missedShots = [];
     this.ships = [];
   }
@@ -35,18 +36,27 @@ export default class Gameboard {
   }
 
   receiveAttack(coord) {
-    const ship = this.board[coord.x][coord.y];
-    if (ship) {
-      ship.hit();
-      return true;
-    } else {
-      this.missedShots.push(coord);
-      return false;
+    if (!this.isDuplicateMiss(coord)) {
+      const ship = this.board[coord.x][coord.y];
+      if (ship) {
+        ship.hit();
+        this.hitShots.push(coord);
+        return true;
+      } else {
+        this.missedShots.push(coord);
+        return false;
+      }
     }
   }
 
   allShipsSunk() {
     return this.ships.every((ship) => ship.isSunk());
+  }
+
+  isDuplicateMiss(coord) {
+    return this.missedShots.some(
+      (miss) => miss.x === coord.x && miss.y === coord.y,
+    );
   }
 
   // getBoard() {
