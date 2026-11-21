@@ -85,8 +85,8 @@ test("should not record a duplicate miss", () => {
   const ship = new Ship(3);
   gb.placeShip(ship, { x: 0, y: 0 }, "h");
 
-  gb.receiveAttack({ x: 0, y: 4 });
-  gb.receiveAttack({ x: 0, y: 4 });
+  gb.receiveAttack({ x: 0, y: 1 });
+  gb.receiveAttack({ x: 0, y: 1 });
 
   console.log(gb.missedShots[0]);
 
