@@ -75,8 +75,6 @@ test("records a miss", () => {
 
   gb.receiveAttack({ x: 0, y: 4 });
 
-  console.log(gb.missedShots[0]);
-
   expect(gb.missedShots[0]).toEqual({ x: 0, y: 4 });
 });
 
@@ -87,8 +85,6 @@ test("should not record a duplicate miss", () => {
 
   gb.receiveAttack({ x: 0, y: 1 });
   gb.receiveAttack({ x: 0, y: 1 });
-
-  console.log(gb.missedShots[0]);
 
   // duplicated miss shouldn't get tracked
   expect(gb.missedShots[1]).not.toEqual({ x: 0, y: 4 });
