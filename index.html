@@ -7,18 +7,13 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Battleship</h1>
+    <h1 class="heading">Battleship</h1>
 
-    <div class="gameboard-container">
-      <h1 class="current_player">Current Player: user</h1>
+    <p class="game-status">Game Status</p>
 
-      <h1>Your Grid</h1>
-      <div class="gameboard" id="player_board"></div>
-
-      <h1>Opponents Grid</h1>
-      <div class="gameboard" id="computer_board"></div>
-
-      <h1 class="winner">Winner</h1>
+    <div class="battlefields">
+      <div class="battlefield-self"></div>
+      <div class="battlefield-rival"></div>
     </div>
 
     <script src="./src/index.js" type="module"></script>
