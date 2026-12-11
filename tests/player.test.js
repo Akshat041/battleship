@@ -1,8 +1,7 @@
 import Player from "../src/player.js";
-import gameboard from "../src/gameboard.js";
 
-const player = new Player(new gameboard());
+const player = new Player("human");
 
 test("should create a player with a gameboard", () => {
-  expect(player.gameboard).toBeDefined();
+  expect(player.playerBoard).toBeDefined();
 });
