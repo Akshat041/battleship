@@ -1,11 +1,15 @@
 /* .battlefields {
   display: flex;
 } */
+html,
+body {
+  background-color: #fff;
+}
 
 .battlefield-self,
 .battlefield-rival {
   display: grid;
-  gap: 2px;
+  gap: 0px;
   grid-template-columns: repeat(10, 40px);
   grid-template-rows: repeat(10, 40px);
   margin: 20px;
@@ -14,13 +18,10 @@
 }
 
 .battlefield-cell {
-  background-color: rgb(255, 255, 255);
-  border: 2px solid #b4b4ff;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
 }
 
 .ship {
-  /* border: 2px solid #00f; */
-  background: rgba(0, 0, 255, 0.5);
-  /* margin: 0px; */
-  /* border: 1px solid black; */
+  background: #94a3b8;
 }
