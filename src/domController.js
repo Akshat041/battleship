@@ -76,7 +76,7 @@ export default class DOMController {
     const result = this.rival.playerBoard.receiveAttack(coord);
     if (result === null) return;
 
-    cell.style.background = result ? "#ef4444" : "#dbeafe";
+    cell.style.background = result ? "#ea580c" : "#cbd5e1";
 
     if (this.checkWinner(this.rival)) {
       this.endGame(this.self);
@@ -95,9 +95,9 @@ export default class DOMController {
     this.computerAttacking = true;
 
     const status = document.querySelector(".game-status");
-    if (status) status.textContent = "Computer is attacking...";
+    if (status) status.textContent = "Enemy is attacking...";
 
-    window.setTimeout(() => this.computerAttack(), 750);
+    window.setTimeout(() => this.computerAttack(), 200);
   }
 
   computerAttack() {
@@ -117,7 +117,7 @@ export default class DOMController {
     );
 
     if (cell) {
-      cell.style.background = result ? "#ef4444" : "#dbeafe";
+      cell.style.background = result ? "#ea580c" : "#cbd5e1";
     }
 
     // check for winner after computer attack
