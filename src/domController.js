@@ -16,8 +16,8 @@ export default class DOMController {
   }
 
   gameSetup() {
-    this.populateGameboard(this.self);
-    this.populateGameboard(this.rival);
+    this.populateBoard(this.self);
+    this.populateBoard(this.rival);
 
     this.renderBoard(document.querySelector(".battlefield-self"));
     this.renderBoard(document.querySelector(".battlefield-rival"));
@@ -164,24 +164,34 @@ export default class DOMController {
     }
   }
 
-  populateGameboard(player) {
-    const Carrier = new Ship(5);
-    const Battleship = new Ship(4);
-    const Cruiser = new Ship(3);
-    const Submarine = new Ship(3);
-    const PatrolBoat = new Ship(2);
+  generateRandomDirection() {
+    const randomBin = Math.floor(Math.random() * 2);
+    return randomBin === 0 ? "h" : "v";
+  }
 
-    // place ships on gameboard with predetermined coordinates for now
-    player.playerBoard.placeShip(Carrier, new Coordinate(1, 1), "h");
-    player.playerBoard.placeShip(Battleship, new Coordinate(4, 1), "v");
-    player.playerBoard.placeShip(Cruiser, new Coordinate(4, 4), "h");
-    player.playerBoard.placeShip(Submarine, new Coordinate(2, 8), "v");
-    player.playerBoard.placeShip(PatrolBoat, new Coordinate(8, 6), "h");
+  populateBoard(player) {
+    const ships = [
+      new Ship(5),
+      new Ship(4),
+      new Ship(3),
+      new Ship(3),
+      new Ship(2),
+    ];
+
+    ships.forEach((ship) => {
+      let isPlaced = false;
+
+      while (!isPlaced) {
+        const randomCoord = this.generateRandomCoordinate();
+        const randomDir = Math.random() < 0.5 ? "h" : "v";
+
+        isPlaced = player.playerBoard.placeShip(ship, randomCoord, randomDir);
+      }
+    });
   }
 
   renderShips(player, container) {
     const board = player.getBoard();
-    console.table(board);
 
     for (let i = 0; i < board.length; i++) {
       for (let j = 0; j < board.length; j++) {
