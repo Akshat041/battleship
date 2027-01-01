@@ -1,29 +1,27 @@
 # Battleship
 
-A browser-based Battleship game built with JavaScript, HTML, and CSS.
+A browser-based Battleship game built with vanilla JavaScript as part of The Odin Project.
+
+[Play the game](https://akshat041.github.io/battleship/)
 
 ## Features
 
-- Player and computer battlefields
-- Ship placement and attack gameplay
-- Game status updates
-- Jest tests for game logic
+- Player vs computer gameplay
+- Random ship placement
+- Hit and miss tracking
+- Automatic turn switching
+- Win detection
 
-## Getting Started
+## Tech Stack
 
-Open `index.html` in a browser, or serve the project locally:
+- HTML & CSS
+- JavaScript
+- Jest
 
-```bash
-python3 -m http.server 8000
-```
+## What I Learned
 
-Then visit `http://localhost:8000`.
-
-## Running Tests
-
-Install the development dependencies and run Jest:
-
-```bash
-npm install
-npm test
-```
+- Object-oriented programming
+- Test-driven development
+- DOM manipulation
+- Game state management
+- Separating game logic from the UI
